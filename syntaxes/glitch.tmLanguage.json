@@ -1,0 +1,167 @@
+{
+  "name": "glitch",
+  "scopeName": "source.glitch",
+  "fileTypes": [
+    "glitch"
+  ],
+  "uuid": "5f2c9a1e-8b3d-4f6a-9c1e-7a2b3c4d5e6f",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#definition"
+    },
+    {
+      "include": "#keyword"
+    },
+    {
+      "include": "#removed"
+    },
+    {
+      "include": "#effect"
+    },
+    {
+      "include": "#blend"
+    },
+    {
+      "include": "#parameter"
+    },
+    {
+      "include": "#enum"
+    },
+    {
+      "include": "#boolean"
+    },
+    {
+      "include": "#number"
+    },
+    {
+      "include": "#sigil"
+    },
+    {
+      "include": "#punctuation"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "name": "comment.line.number-sign.glitch",
+      "match": "#.*$"
+    },
+    "definition": {
+      "patterns": [
+        {
+          "name": "meta.definition.glitch",
+          "match": "\\b(sub|alias)\\b\\s+([A-Za-z_][A-Za-z0-9_-]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.glitch"
+            },
+            "2": {
+              "name": "entity.name.function.glitch"
+            }
+          }
+        },
+        {
+          "name": "meta.reference.glitch",
+          "match": "\\b(use)\\b(\\s+preset)?\\s+([A-Za-z_][A-Za-z0-9_-]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.glitch"
+            },
+            "2": {
+              "name": "keyword.control.glitch"
+            },
+            "3": {
+              "name": "variable.other.reference.glitch"
+            }
+          }
+        },
+        {
+          "name": "meta.reference.glitch",
+          "match": "\\b(as)\\b\\s+([A-Za-z_][A-Za-z0-9_-]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.glitch"
+            },
+            "2": {
+              "name": "variable.other.reference.glitch"
+            }
+          }
+        }
+      ]
+    },
+    "keyword": {
+      "name": "keyword.control.glitch",
+      "match": "\\b(preset|layer|alias|blend|fade|sub|use|as)\\b"
+    },
+    "removed": {
+      "name": "invalid.deprecated.glitch",
+      "match": "\\b(block)\\b"
+    },
+    "effect": {
+      "name": "entity.name.function.glitch",
+      "match": "\\b(voronoi_shatter|block_displace|channel_shift|channel_smear|jpeg_corrupt|chroma_drift|ghost_ascii|hist_kidnap|pixel_sort|sine_warp|bit_plane|grayscale|scanline|feedback|automata|row_echo|pixelate|polygon|dither|invert|rotate|mirror|ascii|moire|edges|noise|blur|scan|lcd)\\b"
+    },
+    "blend": {
+      "name": "support.constant.glitch",
+      "match": "\\b(linear_light|color_dodge|linear_burn|vivid_light|difference|hard_light|color_burn|soft_light|pin_light|exclusion|multiply|hard_mix|subtract|overlay|lighten|normal|screen|darken|divide|add)\\b"
+    },
+    "parameter": {
+      "name": "variable.parameter.glitch",
+      "match": "\\b(second_detector|glyph_opacity|palette_mode|jitter_dist|per_channel|iterations|stochastic|wavelength|font_size|max_shift|threshold|detector|rotation|segments|buckets|channel|density|max_gap|palette|amount|blocks|copies|echoes|invert|jitter|length|levels|offset|radius|target|thresh|window|angle|bands|cells|color|decay|drift|plane|shift|turns|axis|band|cell|freq|gens|hits|mode|size|amp|dim)\\b"
+    },
+    "enum": {
+      "name": "constant.language.glitch",
+      "match": "\\b(static_litany|meat_printer|phoneme_soup|braille_fog|wet_socks_2|horizontal|liturgical|saturation|triangular|laplacian|lightness|moth_ball|wet_socks|darkness|gaussian|low_tide|vertical|aphasia|baroque|bimodal|density|prewitt|roberts|uniform|brutal|matrix|motion|normal|radial|random|scharr|second|sparse|dense|edges|erode|sobel|debt|flat|grow|mean|ramp|bag|box|col|max|row)\\b"
+    },
+    "boolean": {
+      "name": "constant.language.glitch",
+      "match": "\\b(false|true)\\b"
+    },
+    "number": {
+      "patterns": [
+        {
+          "name": "constant.numeric.glitch",
+          "match": "\\b\\d+/\\d+\\b"
+        },
+        {
+          "name": "constant.numeric.glitch",
+          "match": "\\b\\d+(?:\\.\\d+)?(?:\\.\\.\\d+(?:\\.\\d+)?)?(?:%|px)?\\b"
+        },
+        {
+          "name": "keyword.operator.range.glitch",
+          "match": "\\.\\."
+        }
+      ]
+    },
+    "sigil": {
+      "patterns": [
+        {
+          "name": "variable.other.glitch",
+          "match": "\\$[A-Za-z_][A-Za-z0-9_]*"
+        },
+        {
+          "name": "variable.other.placeholder.glitch",
+          "match": "\\?[A-Za-z_][A-Za-z0-9_]*|\\?"
+        },
+        {
+          "name": "keyword.operator.glitch",
+          "match": "(?<=[A-Za-z0-9_])!"
+        }
+      ]
+    },
+    "punctuation": {
+      "patterns": [
+        {
+          "name": "punctuation.bracket.glitch",
+          "match": "[(){}\\[\\]]"
+        },
+        {
+          "name": "punctuation.separator.glitch",
+          "match": "[:,]"
+        }
+      ]
+    }
+  }
+}
