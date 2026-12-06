@@ -92,8 +92,10 @@ def build(primitives):
                     },
                     {
                         # `use <name>` / `use preset <name>` — the referenced name.
+                        # The space before `preset` is outside the capture
+                        # so the keyword token is exactly `preset`.
                         "name": "meta.reference.glitch",
-                        "match": r"\b(use)\b(\s+preset)?\s+([A-Za-z_][A-Za-z0-9_-]*)",
+                        "match": r"\b(use)\b(?:\s+(preset))?\s+([A-Za-z_][A-Za-z0-9_-]*)",
                         "captures": {
                             "1": {"name": "keyword.control.glitch"},
                             "2": {"name": "keyword.control.glitch"},
@@ -150,9 +152,12 @@ def build(primitives):
                     {
                         # Number, with optional % or px suffix, and an
                         # optional range tail: 8, 0.02, 35%, 10px,
-                        # 0.02..0.05, 8..24, 40%..80%.
+                        # 0.02..0.05, 8..24, 40%..80%. No trailing \b:
+                        # % is a non-word char, so \b after it never
+                        # matches (30% before `)` or end of line would
+                        # tokenize as `30` + bare `%`).
                         "name": "constant.numeric.glitch",
-                        "match": r"\b\d+(?:\.\d+)?(?:\.\.\d+(?:\.\d+)?)?(?:%|px)?\b",
+                        "match": r"\b\d+(?:\.\d+)?(?:\.\.\d+(?:\.\d+)?)?(?:%|px)?",
                     },
                     {
                         # A bare range operator, for anything the number
