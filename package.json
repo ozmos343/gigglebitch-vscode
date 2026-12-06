@@ -69,7 +69,7 @@
     "type": "git",
     "url": "https://github.com/ozmos343/gigglebitch-vscode"
   },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "devDependencies": {
     "vscode-oniguruma": "^2.0.1",
     "vscode-textmate": "^9.1.0"
