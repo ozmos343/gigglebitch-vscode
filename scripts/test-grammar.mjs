@@ -4,13 +4,15 @@
 // oniguruma WASM build, tokenizes sample DSL, and asserts the scopes
 // that matter. Run: node test-grammar.mjs [grammar-path]
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import pkg from "vscode-textmate";
 const { Registry, parseRawGrammar } = pkg;
 import onig from "vscode-oniguruma";
 const { loadWASM, createOnigScanner, createOnigString } = onig;
 
 const grammarPath =
-  process.argv[2] || "/home/hatch/workspace/gigglebitch-vscode/syntaxes/glitch.tmLanguage.json";
+  process.argv[2] ||
+  fileURLToPath(new URL("../syntaxes/glitch.tmLanguage.json", import.meta.url));
 
 await loadWASM(readFileSync(new URL("../node_modules/vscode-oniguruma/release/onig.wasm", import.meta.url)));
 const registry = new Registry({
