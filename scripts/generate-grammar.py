@@ -41,6 +41,12 @@ def alt(names):
 
 
 def build(primitives):
+    """Build the full TextMate grammar dict from a parsed registry.
+
+    Only the word lists (effects, blends, params, enums, palettes)
+    come from the registry; the rule structure and scope names are
+    authored here. Returns a JSON-serialisable dict.
+    """
     effects = [e["name"] for e in primitives["effects"]]
     blends = [b["name"] for b in primitives["blends"]]
     params = sorted({p["name"] for e in primitives["effects"] for p in e["params"]})
@@ -203,6 +209,12 @@ def build(primitives):
 
 
 def main():
+    """CLI entry: read primitives.json, rewrite the grammar file.
+
+    --primitives overrides the default sibling-repo path; the
+    output path is fixed (syntaxes/glitch.tmLanguage.json) so a
+    re-run is always a reviewable diff, never a stray file.
+    """
     ap = argparse.ArgumentParser()
     ap.add_argument(
         "--primitives",

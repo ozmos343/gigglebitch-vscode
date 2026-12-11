@@ -1,0 +1,14 @@
+{
+  "name": "gigglebitch-vscode",
+  "description": "VS Code language support for .glitch files: TextMate grammar, snippets, editor configuration, live validation against the gigglebitch API",
+  "prose": ["README.md"],
+  "surfaces": [
+    {"kind": "vscode-extension", "entry": "extension.js", "manifest": "package.json", "grammar": "syntaxes/glitch.tmLanguage.json", "snippets": "snippets/glitch.json", "language_configuration": "language-configuration.json"},
+    {"kind": "cli", "path": "scripts/generate-grammar.py", "note": "regenerates the grammar from the gigglebitch registry (primitives.json)"},
+    {"kind": "test", "path": "scripts/test-grammar.mjs"}
+  ],
+  "doc_conventions": {
+    "javascript": "JSDoc on exported/entry functions, rationale-first",
+    "python": "module + function docstrings"
+  }
+}

@@ -12,6 +12,13 @@ const vscode = require("vscode");
 const DEFAULT_SEED = 343;
 const DEBOUNCE_MS = 400;
 
+/**
+ * Read the `gigglebitch.*` settings fresh each call, so changing
+ * apiUrl / validateOnType takes effect without a reload. The
+ * trailing-slash strip keeps `${apiUrl}/dsl/validate` well-formed
+ * however the user typed the host.
+ * @returns {{apiUrl: string, validateOnType: boolean}}
+ */
 function config() {
   const c = vscode.workspace.getConfiguration("gigglebitch");
   return {
@@ -23,6 +30,14 @@ function config() {
 // "dsl:2:7: unknown effect 'scnaline' — did you mean 'scanline'?"
 // -> { line: 1, col: 6, message } (0-based). Anything that doesn't parse
 // that way becomes a file-level diagnostic on line 0.
+/**
+ * Turn one API error string into a diagnostic (see format above).
+ * The underline spans the token at the column, not one character,
+ * so the squiggle points at the offending word.
+ * @param {string} text - `dsl:line:col: message` (1-based), or anything.
+ * @param {import("vscode").TextDocument} document
+ * @returns {import("vscode").Diagnostic}
+ */
 function parseError(text, document) {
   const m = /^dsl:(\d+):(\d+):\s*(.*)$/.exec(text);
   if (!m) {
@@ -48,6 +63,13 @@ function parseError(text, document) {
   );
 }
 
+/**
+ * VS Code entry point: own the "glitch" diagnostic collection and
+ * validate open .glitch documents on open / change / save,
+ * debounced. All disposables go into context.subscriptions so
+ * deactivation cleans up; there is no other state to tear down.
+ * @param {import("vscode").ExtensionContext} context
+ */
 function activate(context) {
   const diagnostics = vscode.languages.createDiagnosticCollection("glitch");
   context.subscriptions.push(diagnostics);
@@ -124,6 +146,7 @@ function activate(context) {
   for (const d of vscode.workspace.textDocuments) schedule(d);
 }
 
+/** Nothing to do: subscriptions dispose themselves. */
 function deactivate() {}
 
 module.exports = { activate, deactivate };

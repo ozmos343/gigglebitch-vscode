@@ -55,6 +55,10 @@ const SAMPLES = [
 ];
 
 let failures = 0;
+/**
+ * Assert `token` on `line` carries `scope`; count failures rather
+ * than throwing, so one run reports every broken scope at once.
+ */
 function check(line, token, scope) {
   if (!token || !token.scopes.includes(scope)) {
     failures++;
@@ -62,6 +66,7 @@ function check(line, token, scope) {
     console.log(`      got: ${JSON.stringify(token)}`);
   }
 }
+/** First token whose text matches exactly, or undefined. */
 function find(tokens, text) {
   return tokens.find((t) => t.text === text);
 }
